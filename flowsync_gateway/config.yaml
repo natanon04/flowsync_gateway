@@ -1,0 +1,22 @@
+name: FlowSync HTTPS Gateway
+description: HTTPS gateway for FlowSync Web and its private API
+version: "0.2.0"
+slug: flowsync_gateway
+arch:
+  - amd64
+startup: application
+boot: manual
+init: false
+map:
+  - type: ssl
+    read_only: true
+ports:
+  8443/tcp: null
+ports_description:
+  8443/tcp: HTTPS access for FlowSync (disabled by default)
+options:
+  hostname: ""
+  api_hostname: ""
+schema:
+  hostname: str
+  api_hostname: str

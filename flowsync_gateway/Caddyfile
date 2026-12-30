@@ -1,0 +1,50 @@
+# HTTPS terminates here for both the local network and an approved tunnel.
+# Provide all five variables; no public host, port, certificate or upstream is
+# selected by default. The API upstream must be on a trusted private network.
+{
+	admin off
+	auto_https disable_redirects
+}
+
+(flowsync_site) {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=2592000"
+
+	handle /.well-known/flowsync-gateway.json {
+		header Content-Type application/json
+		header Cache-Control no-store
+		respond `{"flowsync_gateway":1}` 200
+	}
+
+	# Preserve the entire API path, including /api/v1/.
+	handle /api/* {
+		reverse_proxy {$FLOWSYNC_API_UPSTREAM}
+	}
+	handle /healthz {
+		reverse_proxy {$FLOWSYNC_API_UPSTREAM}
+	}
+	handle {
+		# File names do not change between releases, so browsers must revalidate;
+		# unchanged files still answer 304. "private" keeps Cloudflare from storing
+		# copies: with no-cache alone it rewrote the header to max-age=14400.
+		header Cache-Control "private, no-cache"
+		root * /srv/flowsync
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+https://{$FLOWSYNC_HOST}:{$FLOWSYNC_PORT} {
+	tls {$FLOWSYNC_TLS_CERT} {$FLOWSYNC_TLS_KEY}
+	import flowsync_site
+}
+
+# Plain HTTP for a tunnel connector on the private container network only.
+# Never publish this port: TLS for visitors ends at the tunnel's edge.
+http://{$FLOWSYNC_HOST}:8080 {
+	# The tunnel reports the scheme the visitor used. Answer nothing over plain HTTP.
+	@visitor_http header X-Forwarded-Proto http
+	redir @visitor_http https://{$FLOWSYNC_HOST}{uri} 308
+
+	import flowsync_site
+}

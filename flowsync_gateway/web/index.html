@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <!-- Sizes the splash image on phones; Flutter replaces this once it starts. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FlowSync · ดูแลระบบน้ำในบ้าน">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="FlowSync">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>FlowSync · ดูแลระบบน้ำ</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body { margin: 0; background: #F1F6FA; }
+    #splash { position: fixed; inset: 0; display: flex; align-items: center;
+      justify-content: center; pointer-events: none; }
+    #splash img { width: 160px; height: 160px; }
+    /* The Google button's host clips to the button's own height, which cuts the
+       focus ring off at the top and bottom. Leave room for it. */
+    [id^="sign_in_button_"] > * { min-height: 48px; display: flex;
+      align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <div id="splash"><img src="splash-logo.png" alt=""></div>
+  <script>
+    addEventListener('flutter-first-frame',
+      () => document.getElementById('splash')?.remove(), { once: true });
+  </script>
+  <script src="flowsync_push.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
