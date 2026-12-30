@@ -1,6 +1,6 @@
 name: FlowSync HTTPS Gateway
 description: HTTPS gateway for FlowSync Web and its private API
-version: "0.2.0"
+version: "0.2.1"
 slug: flowsync_gateway
 arch:
   - amd64
